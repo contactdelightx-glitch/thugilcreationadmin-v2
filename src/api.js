@@ -459,3 +459,33 @@ export async function fetchDesignSubscriptions() {
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();
 }
+
+// ---- Design offers (a % off for a time window, on all designs or chosen ones)
+export async function fetchDesignOffers() {
+  const res = await apiFetch('/api/design-offers');
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+export async function fetchDesignOffer(id) {
+  const res = await apiFetch(`/api/design-offers/${id}`);
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+export const createDesignOffer = (data) => sendPackage('/api/design-offers', { method: 'POST', body: JSON.stringify(data) });
+export const updateDesignOffer = (id, data) => sendPackage(`/api/design-offers/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
+export const deleteDesignOffer = (id) => sendPackage(`/api/design-offers/${id}`, { method: 'DELETE' });
+
+// ---- Course offers (a % off every package of a course, for a time window)
+export async function fetchCourseOffers() {
+  const res = await apiFetch('/api/course-offers');
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+export async function fetchCourseOffer(id) {
+  const res = await apiFetch(`/api/course-offers/${id}`);
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+export const createCourseOffer = (data) => sendPackage('/api/course-offers', { method: 'POST', body: JSON.stringify(data) });
+export const updateCourseOffer = (id, data) => sendPackage(`/api/course-offers/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
+export const deleteCourseOffer = (id) => sendPackage(`/api/course-offers/${id}`, { method: 'DELETE' });
