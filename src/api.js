@@ -393,12 +393,23 @@ export async function fetchDesignRequestSummary() {
   return res.json();
 }
 
-export const updateDesignRequest = (id, change) =>
-  send(`/api/design-requests/${id}`, {
+// `change.files` (finished work) makes it a multipart request; otherwise it is plain JSON
+export const updateDesignRequest = (id, { files, ...change }) => {
+  if (files && files.length) {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(change)) form.append(k, v === null ? '' : v);
+    for (const f of files) form.append('files', f);
+    return send(`/api/design-requests/${id}`, { method: 'PATCH', body: form });
+  }
+  return send(`/api/design-requests/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(change),
   });
+};
+
+// a finished file the admin sent for a work
+export const designRequestFileUrl = (id, fileId) => `${API}/api/design-requests/${id}/files/${fileId}`;
 
 export const deleteDesignRequest = (id) => send(`/api/design-requests/${id}`, { method: 'DELETE' });
 
@@ -425,4 +436,26 @@ export async function fetchVideoSource(id) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
   return body;
+}
+
+// ---- Contact designer packages and who bought them
+export async function fetchDesignPackages() {
+  const res = await apiFetch('/api/design-packages');
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
+}
+async function sendPackage(url, options) {
+  const res = await apiFetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
+  if (res.status === 204) return null;
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(body.error || `Request failed (${res.status})`); e.fields = body.fields || {}; throw e; }
+  return body;
+}
+export const createDesignPackage = (data) => sendPackage('/api/design-packages', { method: 'POST', body: JSON.stringify(data) });
+export const updateDesignPackage = (id, data) => sendPackage(`/api/design-packages/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
+export const deleteDesignPackage = (id) => sendPackage(`/api/design-packages/${id}`, { method: 'DELETE' });
+export async function fetchDesignSubscriptions() {
+  const res = await apiFetch('/api/design-subscriptions?limit=50');
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return res.json();
 }

@@ -13,6 +13,7 @@ import {
   StarIcon,
   HelpCircleIcon,
   CustomerSupportIcon,
+  PackageIcon,
 } from '@hugeicons/core-free-icons';
 
 export const navItems = [
@@ -28,6 +29,7 @@ export const navItems = [
   { label: 'Certificates', icon: Certificate01Icon },
   { label: 'Doubts', icon: HelpCircleIcon },
   { label: 'Design Requests', icon: CustomerSupportIcon },
+  { label: 'Design Packages', icon: PackageIcon },
   { label: 'Ratings', icon: StarIcon },
   { label: 'Notifications', icon: Notification03Icon },
 ];
