@@ -28,9 +28,10 @@ import DesignRequests from './pages/DesignRequests';
 import DesignPackages from './pages/DesignPackages';
 import DesignOffers from './pages/DesignOffers';
 import CourseOffers from './pages/CourseOffers';
+import CoursePackages from './pages/CoursePackages';
 
 // pages that have their own toolbar/search
-const PAGES = { Dashboard, Users, Client, Payments, 'Course Payments': CoursePayments, Students, Courses, 'Course Details': CourseDetail, 'Add Course': AddCourse, 'Edit Course': EditCourse, Certificates, Ratings, Doubts, 'Design Requests': DesignRequests, 'Design Packages': DesignPackages, 'Design Offers': DesignOffers, 'Course Offers': CourseOffers, Designs, Images, 'Add Design': AddDesign };
+const PAGES = { Dashboard, Users, Client, Payments, 'Course Payments': CoursePayments, Students, Courses, 'Course Details': CourseDetail, 'Add Course': AddCourse, 'Edit Course': EditCourse, Certificates, Ratings, Doubts, 'Design Requests': DesignRequests, 'Design Packages': DesignPackages, 'Design Offers': DesignOffers, 'Course Offers': CourseOffers, 'Course Packages': CoursePackages, Designs, Images, 'Add Design': AddDesign };
 
 const MOBILE = '(max-width: 768px)';
 

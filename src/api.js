@@ -489,3 +489,11 @@ export async function fetchCourseOffer(id) {
 export const createCourseOffer = (data) => sendPackage('/api/course-offers', { method: 'POST', body: JSON.stringify(data) });
 export const updateCourseOffer = (id, data) => sendPackage(`/api/course-offers/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
 export const deleteCourseOffer = (id) => sendPackage(`/api/course-offers/${id}`, { method: 'DELETE' });
+
+// ---- Course packages (plans) and their checklists
+export async function fetchCoursePackages(courseId) {
+  const res = await apiFetch(`/api/courses/${courseId}/packages`);
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return (await res.json()).data;
+}
+export const saveCoursePackages = (courseId, packages) => sendPackage(`/api/courses/${courseId}/packages`, { method: 'PUT', body: JSON.stringify({ packages }) });

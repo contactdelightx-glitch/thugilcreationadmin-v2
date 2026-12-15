@@ -33,6 +33,7 @@ export const navItems = [
   { label: 'Design Packages', icon: PackageIcon },
   { label: 'Design Offers', icon: DiscountTag01Icon },
   { label: 'Course Offers', icon: DiscountTag01Icon },
+  { label: 'Course Packages', icon: PackageIcon },
   { label: 'Ratings', icon: StarIcon },
   { label: 'Notifications', icon: Notification03Icon },
 ];
