@@ -73,7 +73,7 @@ export default function FullSetPictures({ parts, onChange, error }) {
                 </div>
               ))}
             </div>
-            {p.image && <img className="fsp-thumb" src={p.image} alt="" referrerPolicy="no-referrer" />}
+            {p.image && <img className="fsp-thumb" src={p.image} alt="" referrerPolicy="origin" />}
             <span className="fsp-actions">
               <button type="button" className="icon-btn" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={1.5} /></button>
               <button type="button" className="icon-btn" aria-label="Move down" disabled={i === parts.length - 1} onClick={() => move(i, 1)}><HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.5} /></button>

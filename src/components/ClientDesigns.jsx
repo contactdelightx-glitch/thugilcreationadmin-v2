@@ -47,7 +47,7 @@ export default function ClientDesigns({ designer, onBack }) {
       <div className={`cd-grid${loading && items.length ? ' loading' : ''}`}>
         {items.map((d) => (
           <figure key={`${d.category}-${d.id}`} className="cd-item">
-            <div className="cd-img"><img src={d.image_url} alt={d.name || 'Free design'} loading="lazy" referrerPolicy="no-referrer" /></div>
+            <div className="cd-img"><img src={d.image_url} alt={d.name || 'Free design'} loading="lazy" referrerPolicy="origin" /></div>
             <figcaption title={d.name || ''}>{d.name || `Free design #${d.id}`}</figcaption>
             <a className="cd-dl" href={designDownloadUrl(d.category, d.id)} download aria-label={`Download ${d.name || `design ${d.id}`}`}>
               <HugeiconsIcon icon={Download01Icon} size={16} strokeWidth={1.6} /> Download
