@@ -5,6 +5,7 @@ import { fetchCertificates, fetchCertificateSummary, certificateFileUrl } from '
 import IssueCertificateModal from '../components/IssueCertificateModal';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const FILTERS = [['all', 'All'], ['issued', 'Issued'], ['requested', 'Requested'], ['not_requested', 'Not requested']];
@@ -141,7 +142,7 @@ export default function Certificates() {
                 </Fragment>
               );
             })}
-            {loading && certs.length === 0 && <tr className="empty"><td colSpan={8}>Loading certificates…</td></tr>}
+            {loading && certs.length === 0 && <SkeletonRows cols={8} />}
             {!loading && !error && certs.length === 0 && (
               <tr className="empty"><td colSpan={8}>{query || status !== 'all' ? 'No certificates match.' : 'No certificates yet.'}</td></tr>
             )}

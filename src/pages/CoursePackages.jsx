@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { AddSquareIcon, Delete02Icon, ArrowUp01Icon, ArrowDown01Icon, Cancel01Icon } from '@hugeicons/core-free-icons';
 import { fetchCourses, fetchCoursePackages, saveCoursePackages } from '../api';
+import { SkeletonCards } from '../components/Skeleton';
 
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const blankPackage = () => ({ name: '', tagline: '', price: '', includes_certificate: false, includes_doubt_support: false, is_popular: false, is_active: true, features: [{ text: '', note: '', included: true }] });
@@ -56,7 +57,7 @@ export default function CoursePackages() {
 
       {error && <div className="notice">{error}</div>}
       {notice && <div className="notice done"><span>{notice}</span><button className="btn small" onClick={() => setNotice('')}>Dismiss</button></div>}
-      {!list && !error && <p className="muted">Loading packages…</p>}
+      {!list && !error && <SkeletonCards count={4} />}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 16, alignItems: 'start' }}>
         {(list || []).map((p, i) => (

@@ -4,6 +4,7 @@ import { Search01Icon, UserBlock01Icon, UserCheck01Icon, Delete02Icon, AddSquare
 import { fetchDesigners, updateDesignerStatus, deleteDesigner } from '../api';
 import AddClientModal from '../components/AddClientModal';
 import ClientDesigns from '../components/ClientDesigns';
+import { SkeletonRows } from '../components/Skeleton';
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -170,7 +171,7 @@ export default function Client() {
                 </td>
               </tr>
             ))}
-            {!designers && !error && <tr className="empty"><td colSpan={7}>Loading designers…</td></tr>}
+            {!designers && !error && <SkeletonRows cols={7} />}
             {designers && shown.length === 0 && (
               <tr className="empty"><td colSpan={7}>{search ? `No designers match “${search.trim()}”.` : 'No designers yet.'}</td></tr>
             )}

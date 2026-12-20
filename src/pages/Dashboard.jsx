@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchDashboard, fetchOrderTrends, fetchCoursePaymentTrends } from '../api';
 import { KpiCard, TrendHeader, shortMonth } from '../components/TrendCards';
+import { SkeletonCards, SkeletonBlock } from '../components/Skeleton';
 
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 const count = (n) => Number(n).toLocaleString('en-IN');
@@ -150,10 +151,10 @@ export default function Dashboard({ onNavigate }) {
           </section>
         </>
       ) : (
-        <p className="muted">Loading the month…</p>
+        <SkeletonCards count={4} />
       )}
 
-      {!data ? <p className="muted">Loading the dashboard…</p> : (
+      {!data ? <><SkeletonCards count={4} /><SkeletonBlock lines={6} title /></> : (
         <>
           <div className="dash-grid wide-left">
             <Panel title="Sales, last 12 months" hint="Designs and courses together"><MonthBars months={data.months} /></Panel>

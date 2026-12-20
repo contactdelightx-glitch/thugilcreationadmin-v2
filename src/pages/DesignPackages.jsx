@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { AddSquareIcon, Edit02Icon, Delete02Icon, ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons';
 import { fetchDesignPackages, createDesignPackage, updateDesignPackage, deleteDesignPackage, fetchDesignSubscriptions } from '../api';
+import { SkeletonRows } from '../components/Skeleton';
 
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -83,7 +84,7 @@ export default function DesignPackages() {
                 </td>
               </tr>
             ))}
-            {!packages && !error && <tr className="empty"><td colSpan={9}>Loading packages…</td></tr>}
+            {!packages && !error && <SkeletonRows cols={9} />}
             {packages && packages.length === 0 && <tr className="empty"><td colSpan={9}>No packages yet. Add the first one with “Add package”.</td></tr>}
           </tbody>
         </table>

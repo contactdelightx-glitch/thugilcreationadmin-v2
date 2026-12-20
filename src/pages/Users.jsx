@@ -10,6 +10,7 @@ import {
 import { fetchUsers, updateUserStatus, deleteUser } from '../api';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const FILTERS = ['all', 'active', 'suspended', 'removed'];
@@ -148,7 +149,7 @@ export default function Users() {
               </tr>
             ))}
             {loading && data.length === 0 && (
-              <tr className="empty"><td colSpan={7}>Loading users…</td></tr>
+              <SkeletonRows cols={7} />
             )}
             {!loading && !error && data.length === 0 && (
               <tr className="empty"><td colSpan={7}>No users found.</td></tr>

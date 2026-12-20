@@ -11,6 +11,7 @@ import { fetchDesignCategories, fetchDesigns, updateDesignLabel, deleteDesign } 
 import DesignEditModal from './DesignEditModal';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const LABELS = ['all', 'new', 'sale', 'featured'];
@@ -241,7 +242,7 @@ export default function Designs({ onNavigate }) {
               </tr>
             ))}
             {loading && data.length === 0 && (
-              <tr className="empty"><td colSpan={columns.length}>Loading designs…</td></tr>
+              <SkeletonRows cols={columns.length} />
             )}
             {!loading && !error && data.length === 0 && (
               <tr className="empty"><td colSpan={columns.length}>No designs found.</td></tr>

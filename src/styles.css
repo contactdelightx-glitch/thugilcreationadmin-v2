@@ -1187,3 +1187,13 @@ button.dash-row:hover { background: var(--gray); }
 .login-submit { min-height: 48px; border: 0; border-radius: 6px; background: var(--accent); color: var(--white); font-size: 16px; font-weight: 600; cursor: pointer; }
 .login-submit:hover:not(:disabled) { background: var(--accent-dark); }
 .login-submit:disabled { opacity: 0.7; cursor: default; }
+
+/* loading skeletons */
+.skel { display: block; height: 14px; border-radius: 4px; background: linear-gradient(100deg, var(--gray-hover) 30%, var(--white) 50%, var(--gray-hover) 70%); background-size: 300% 100%; animation: shimmer 1.4s linear infinite; }
+.skel-title { width: 35%; height: 26px; margin-bottom: 6px; }
+.skel-big { height: 32px; width: 55%; }
+.skel-row td { padding-top: 16px; padding-bottom: 16px; }
+.skel-block { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+.skel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.skel-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--gray); }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }

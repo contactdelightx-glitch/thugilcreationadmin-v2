@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon } from '@hugeicons/core-free-icons';
 import { fetchCourse, fetchCourseCurriculum } from '../api';
 import { CourseWizard } from './AddCourse';
+import { SkeletonBlock } from '../components/Skeleton';
 
 /** Loads the chosen course, then shows the course form filled in with it. */
 export default function EditCourse({ onNavigate, params }) {
@@ -29,7 +30,7 @@ export default function EditCourse({ onNavigate, params }) {
       </button>
       {!id && <div className="notice">No course was chosen. Go back and pick one.</div>}
       {id && error && <div className="notice">Could not load the course: {error}</div>}
-      {id && !error && <p className="muted">Loading course…</p>}
+      {id && !error && <SkeletonBlock lines={8} title />}
     </div>
   );
 }

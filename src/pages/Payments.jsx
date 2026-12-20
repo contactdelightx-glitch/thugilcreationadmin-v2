@@ -13,6 +13,7 @@ import { KpiCard, TrendHeader } from '../components/TrendCards';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
 import { copyText } from '../clipboard';
+import { SkeletonRows, SkeletonBlock } from '../components/Skeleton';
 
 const LIMIT = 30;
 const FILTERS = ['all', 'captured', 'pending', 'failed', 'refunded'];
@@ -174,7 +175,7 @@ export default function Payments() {
                   {details && (
                     <tr className="order-items-row">
                       <td colSpan={8}>
-                        {details.loading && <span className="muted">Loading designs…</span>}
+                        {details.loading && <SkeletonBlock lines={2} />}
                         {details.error && <span>Could not load the designs: {details.error}</span>}
                         {details.items && (
                           <div className="order-items">
@@ -206,7 +207,7 @@ export default function Payments() {
                 </Fragment>
               );
             })}
-            {loading && orders.length === 0 && <tr className="empty"><td colSpan={8}>Loading orders…</td></tr>}
+            {loading && orders.length === 0 && <SkeletonRows cols={8} />}
             {!loading && !error && orders.length === 0 && (
               <tr className="empty"><td colSpan={8}>{query || status !== 'all' ? 'No orders match.' : 'No orders yet.'}</td></tr>
             )}

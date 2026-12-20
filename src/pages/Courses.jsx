@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { Search01Icon, ArrowRight01Icon, AddSquareIcon, Edit02Icon } from '@hugeicons/core-free-icons';
 import { fetchCourses, fetchCourseSummary } from '../api';
 import { money, longDuration, Published } from '../components/CourseParts';
+import { SkeletonRows } from '../components/Skeleton';
 
 export default function Courses({ onNavigate }) {
   const [courses, setCourses] = useState(null); // null while loading
@@ -90,7 +91,7 @@ export default function Courses({ onNavigate }) {
                 </td>
               </tr>
             ))}
-            {!courses && !error && <tr className="empty"><td colSpan={9}>Loading courses…</td></tr>}
+            {!courses && !error && <SkeletonRows cols={9} />}
             {courses && shown.length === 0 && <tr className="empty"><td colSpan={9}>{search ? 'No courses match.' : 'No courses yet.'}</td></tr>}
           </tbody>
         </table>

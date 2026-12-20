@@ -45,6 +45,7 @@ export default function ClientDesigns({ designer, onBack }) {
       {error && <div className="notice">Could not load designs: {error}</div>}
 
       <div className={`cd-grid${loading && items.length ? ' loading' : ''}`}>
+        {loading && !items.length && !error && Array.from({ length: 8 }, (_, i) => <div key={i} className="image-skeleton" />)}
         {items.map((d) => (
           <figure key={`${d.category}-${d.id}`} className="cd-item">
             <div className="cd-img"><img src={d.image_url} alt={d.name || 'Free design'} loading="lazy" referrerPolicy="origin" /></div>

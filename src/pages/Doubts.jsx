@@ -4,6 +4,7 @@ import { Search01Icon, ArrowRight01Icon, ArrowDown01Icon } from '@hugeicons/core
 import { fetchDoubts, fetchDoubtSummary, answerDoubt } from '../api';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const MAX_ANSWER = 5000;
@@ -177,7 +178,7 @@ export default function Doubts() {
                 </Fragment>
               );
             })}
-            {loading && doubts.length === 0 && <tr className="empty"><td colSpan={6}>Loading doubts…</td></tr>}
+            {loading && doubts.length === 0 && <SkeletonRows cols={6} />}
             {!loading && !error && doubts.length === 0 && (
               <tr className="empty"><td colSpan={6}>
                 {query ? 'No doubts match.' : status === 'pending' ? 'No doubts are waiting. You’re all caught up.' : status === 'answered' ? 'No answered doubts yet.' : 'No doubts yet.'}

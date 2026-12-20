@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon, Edit02Icon } from '@hugeicons/core-free-icons';
 import { fetchCourse, setCourseStatus } from '../api';
 import { CourseTabs, Published, money, longDuration, fmtDate } from '../components/CourseParts';
+import { SkeletonBlock } from '../components/Skeleton';
 
 export default function CourseDetail({ onNavigate, params }) {
   const id = params?.id;
@@ -33,7 +34,7 @@ export default function CourseDetail({ onNavigate, params }) {
     return <div className="course-detail">{back}<div className="notice">No course was chosen. Go back and pick one.</div></div>;
   }
   if (error) return <div className="course-detail">{back}<div className="notice">Could not load the course: {error}</div></div>;
-  if (!data) return <div className="course-detail">{back}<p className="muted">Loading course…</p></div>;
+  if (!data) return <div className="course-detail">{back}<SkeletonBlock lines={8} title /></div>;
 
   const c = data.course;
   return (

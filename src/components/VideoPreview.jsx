@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Cancel01Icon, PlayIcon } from '@hugeicons/core-free-icons';
 import { fetchVideoSource } from '../api';
+import { SkeletonBlock } from './Skeleton';
 
 /**
  * A small picture of a video with a play mark. Clicking it plays the real video in a window.
@@ -78,7 +79,7 @@ function VideoPreview({ video, source, onClose }) {
           <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.6} /></button>
         </div>
         <div className="vpreview-stage">
-          {state.loading && <p className="muted">Loading…</p>}
+          {state.loading && <SkeletonBlock lines={3} />}
           {state.error && <p className="vpreview-error">{state.error}</p>}
           {state.src && !state.error && <video ref={ref} controls playsInline poster={state.src.thumbnail_url || undefined} />}
         </div>

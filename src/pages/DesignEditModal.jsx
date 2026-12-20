@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchDesign, updateDesign } from '../api';
 import { FORMS } from '../designForms';
+import { SkeletonBlock } from '../components/Skeleton';
 
 export default function DesignEditModal({ target, categoryLabel, onClose, onSaved }) {
   const fields = FORMS[target.category];
@@ -56,7 +57,7 @@ export default function DesignEditModal({ target, categoryLabel, onClose, onSave
         <h2>Edit design</h2>
         <p className="modal-user">{values ? values._title : '…'} · {categoryLabel}</p>
 
-        {!values && !error && <p className="muted">Loading…</p>}
+        {!values && !error && <SkeletonBlock lines={6} />}
         {values && (
           <div className="form-grid">
             {fields.map((f) => (

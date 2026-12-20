@@ -6,6 +6,7 @@ import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
 import { KpiCard, TrendHeader } from '../components/TrendCards';
 import { copyText } from '../clipboard';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const FILTERS = ['all', 'completed', 'pending', 'failed', 'refunded'];
@@ -207,7 +208,7 @@ export default function CoursePayments() {
                 </Fragment>
               );
             })}
-            {loading && payments.length === 0 && <tr className="empty"><td colSpan={8}>Loading course payments…</td></tr>}
+            {loading && payments.length === 0 && <SkeletonRows cols={8} />}
             {!loading && !error && payments.length === 0 && (
               <tr className="empty"><td colSpan={8}>{query || status !== 'all' ? 'No payments match.' : 'No course payments yet.'}</td></tr>
             )}

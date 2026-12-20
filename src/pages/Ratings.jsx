@@ -4,6 +4,7 @@ import { Search01Icon } from '@hugeicons/core-free-icons';
 import { fetchRatings, fetchRatingSummary } from '../api';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const FILTERS = [['all', 'All'], ['reviewed', 'With a review'], ['designs', 'About a design'], ['general', 'About the site']];
@@ -76,7 +77,7 @@ export default function Ratings() {
                 </td>
               </tr>
             ))}
-            {loading && ratings.length === 0 && <tr className="empty"><td colSpan={4}>Loading ratings…</td></tr>}
+            {loading && ratings.length === 0 && <SkeletonRows cols={4} />}
             {!loading && !error && ratings.length === 0 && (
               <tr className="empty"><td colSpan={4}>{query || filter !== 'all' ? 'No ratings match.' : 'No ratings yet.'}</td></tr>
             )}

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { AddSquareIcon, Edit02Icon, Delete02Icon, ViewIcon, ViewOffIcon, Cancel01Icon } from '@hugeicons/core-free-icons';
 import { fetchDesignOffers, fetchDesignOffer, createDesignOffer, updateDesignOffer, deleteDesignOffer, fetchDesignCategories, fetchDesigns } from '../api';
+import { SkeletonRows } from '../components/Skeleton';
+import { SkeletonBlock } from '../components/Skeleton';
 
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const IST = 'Asia/Kolkata';
@@ -83,7 +85,7 @@ export default function DesignOffers() {
                 </tr>
               );
             })}
-            {!offers && !error && <tr className="empty"><td colSpan={7}>Loading offers…</td></tr>}
+            {!offers && !error && <SkeletonRows cols={7} />}
             {offers && offers.length === 0 && <tr className="empty"><td colSpan={7}>No offers yet. Add the first one with “Add offer”.</td></tr>}
           </tbody>
         </table>
@@ -218,7 +220,7 @@ function DesignPicker({ items, loading, pct, onAdd, onRemove, itemKey }) {
   return (
     <div className="picker">
       <h3 className="sub-title" style={{ marginTop: 16 }}>Designs in this offer ({items.length})</h3>
-      {loading && <p className="muted">Loading the chosen designs…</p>}
+      {loading && <SkeletonBlock lines={2} />}
       <div className="chips" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '6px 0 12px' }}>
         {items.map((d) => (
           <span key={itemKey(d)} className="support-tag" style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px' }}>

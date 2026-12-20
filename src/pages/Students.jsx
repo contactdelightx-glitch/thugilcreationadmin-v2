@@ -4,6 +4,7 @@ import { Search01Icon, ArrowRight01Icon, ArrowDown01Icon } from '@hugeicons/core
 import { fetchStudents, fetchStudentSummary, fetchStudentEnrollments } from '../api';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows, SkeletonBlock } from '../components/Skeleton';
 
 const LIMIT = 30;
 const money = (n) => `₹${Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -222,7 +223,7 @@ export default function Students() {
                   {details && (
                     <tr className="order-items-row">
                       <td colSpan={8}>
-                        {details.loading && <span className="muted">Loading details…</span>}
+                        {details.loading && <SkeletonBlock lines={2} />}
                         {details.error && <span>Could not load the details: {details.error}</span>}
                         {details.items && <EnrollmentTables items={details.items} />}
                       </td>
@@ -231,7 +232,7 @@ export default function Students() {
                 </Fragment>
               );
             })}
-            {loading && students.length === 0 && <tr className="empty"><td colSpan={8}>Loading students…</td></tr>}
+            {loading && students.length === 0 && <SkeletonRows cols={8} />}
             {!loading && !error && students.length === 0 && (
               <tr className="empty"><td colSpan={8}>{query ? 'No students match.' : 'No one has purchased a course yet.'}</td></tr>
             )}

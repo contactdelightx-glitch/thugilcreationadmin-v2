@@ -4,6 +4,7 @@ import { Search01Icon, ArrowRight01Icon, ArrowDown01Icon, Call02Icon, Mail01Icon
 import { fetchDesignRequests, fetchDesignRequestSummary, updateDesignRequest, deleteDesignRequest, designRequestImageUrl, designRequestFileUrl } from '../api';
 import useInfiniteList from '../useInfiniteList';
 import ScrollFooter from '../components/ScrollFooter';
+import { SkeletonRows } from '../components/Skeleton';
 
 const LIMIT = 30;
 const MAX_NOTE = 2000;
@@ -276,7 +277,7 @@ export default function DesignRequests() {
                 </Fragment>
               );
             })}
-            {loading && items.length === 0 && <tr className="empty"><td colSpan={6}>Loading requests…</td></tr>}
+            {loading && items.length === 0 && <SkeletonRows cols={6} />}
             {!loading && !loadError && items.length === 0 && (
               <tr className="empty"><td colSpan={6}>
                 {query ? 'No requests match.' : status === 'new' ? 'No new works. You’re all caught up.' : 'No requests here yet.'}
