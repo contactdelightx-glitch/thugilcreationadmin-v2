@@ -29,6 +29,8 @@ import DesignPackages from './pages/DesignPackages';
 import DesignOffers from './pages/DesignOffers';
 import CourseOffers from './pages/CourseOffers';
 import CoursePackages from './pages/CoursePackages';
+import Login from './pages/Login';
+import { getAdminToken, setAdminToken, fetchAdminMe } from './api';
 
 // pages that have their own toolbar/search
 const PAGES = { Dashboard, Users, Client, Payments, 'Course Payments': CoursePayments, Students, Courses, 'Course Details': CourseDetail, 'Add Course': AddCourse, 'Edit Course': EditCourse, Certificates, Ratings, Doubts, 'Design Requests': DesignRequests, 'Design Packages': DesignPackages, 'Design Offers': DesignOffers, 'Course Offers': CourseOffers, 'Course Packages': CoursePackages, Designs, Images, 'Add Design': AddDesign };
@@ -36,6 +38,16 @@ const PAGES = { Dashboard, Users, Client, Payments, 'Course Payments': CoursePay
 const MOBILE = '(max-width: 768px)';
 
 export default function App() {
+  // signed in = there is a saved login and the server still accepts it
+  const [admin, setAdmin] = useState(null);
+  const [checking, setChecking] = useState(() => Boolean(getAdminToken()));
+  useEffect(() => {
+    if (getAdminToken()) fetchAdminMe().then((r) => setAdmin(r.admin)).catch(() => setAdminToken(null)).finally(() => setChecking(false));
+    const out = () => setAdmin(null); // an expired or refused login (sent by api.js)
+    window.addEventListener('admin-signed-out', out);
+    return () => window.removeEventListener('admin-signed-out', out);
+  }, []);
+  const logOut = () => { setAdminToken(null); setAdmin(null); };
   const [active, setActive] = useState('Dashboard');
   const [params, setParams] = useState(null); // what the open page was asked to show, e.g. { id: 2 }
 
@@ -71,6 +83,9 @@ export default function App() {
     setOpen(false);
   };
 
+  if (checking) return null;
+  if (!admin) return <Login onLogin={({ token, admin: a }) => { setAdminToken(token); setAdmin(a); }} />;
+
   return (
     <div className={`layout${collapsed ? ' collapsed' : ''}${open ? ' open' : ''}`}>
       <div className="overlay" onClick={() => setOpen(false)} />
@@ -97,7 +112,7 @@ export default function App() {
           ))}
         </nav>
 
-        <button className="nav-item logout" title={collapsed ? 'Logout' : undefined}>
+        <button className="nav-item logout" title={collapsed ? 'Logout' : undefined} onClick={logOut}>
           <HugeiconsIcon icon={Logout03Icon} size={20} strokeWidth={1.5} />
           <span className="label">Logout</span>
         </button>

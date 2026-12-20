@@ -3,7 +3,29 @@
 // is the Vite proxy (see vite.config.js). For a deployed site, set VITE_API_URL to the backend's address,
 // e.g. VITE_API_URL=https://your-backend.onrender.com  (no trailing slash needed).
 const API = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-const apiFetch = (path, options) => fetch(`${API}${path}`, options);
+
+// ---- the admin login: a token saved in this browser and sent with every call ----
+const TOKEN_KEY = 'thugil-admin-token';
+export const getAdminToken = () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } };
+export const setAdminToken = (t) => { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* private mode: the login is not remembered */ } };
+// pictures and download links cannot send a header, so they carry the token in the address (the backend accepts that for GET only)
+const withToken = (url) => { const t = getAdminToken(); return t ? `${url}${url.includes('?') ? '&' : '?'}token=${encodeURIComponent(t)}` : url; };
+
+async function apiFetch(path, options = {}) {
+  const t = getAdminToken();
+  const res = await fetch(`${API}${path}`, t ? { ...options, headers: { ...(options.headers || {}), Authorization: `Bearer ${t}` } } : options);
+  // an expired or refused login: forget it and show the login page
+  if (res.status === 401 && t) { setAdminToken(null); window.dispatchEvent(new Event('admin-signed-out')); }
+  return res;
+}
+
+export async function adminLogin(email, password) {
+  const res = await fetch(`${API}/api/admin/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Could not log in (${res.status})`);
+  return data;
+}
+export const fetchAdminMe = () => apiFetch('/api/admin/auth/me').then((r) => (r.ok ? r.json() : Promise.reject(new Error('signed out'))));
 
 export async function fetchUsers({ offset, limit, search, status, signal }) {
   const qs = new URLSearchParams({ offset, limit, status });
@@ -347,7 +369,7 @@ export async function issueCertificate(enrollmentId, file, { replace = false } =
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
-export const certificateFileUrl = (enrollmentId) => `${API}/api/certificates/${enrollmentId}/file`;
+export const certificateFileUrl = (enrollmentId) => withToken(`${API}/api/certificates/${enrollmentId}/file`);
 
 async function sendCourse(url, options) {
   const res = await apiFetch(url, options);
@@ -409,15 +431,15 @@ export const updateDesignRequest = (id, { files, ...change }) => {
 };
 
 // a finished file the admin sent for a work
-export const designRequestFileUrl = (id, fileId) => `${API}/api/design-requests/${id}/files/${fileId}`;
+export const designRequestFileUrl = (id, fileId) => withToken(`${API}/api/design-requests/${id}/files/${fileId}`);
 
 export const deleteDesignRequest = (id) => send(`/api/design-requests/${id}`, { method: 'DELETE' });
 
 // the address of a picture the visitor attached (n = 1 or 2); the backend serves it
-export const designRequestImageUrl = (id, n) => `${API}/api/design-requests/${id}/images/${n}`;
+export const designRequestImageUrl = (id, n) => withToken(`${API}/api/design-requests/${id}/images/${n}`);
 
 // downloads a design's original file (a Full Set with several files comes as one zip)
-export const designDownloadUrl = (category, id) => `${API}/api/designs/${category}/${id}/download`;
+export const designDownloadUrl = (category, id) => withToken(`${API}/api/designs/${category}/${id}/download`);
 
 // ---- course video upload (to Bunny). The file goes from the browser straight to Bunny; this server only prepares and checks it.
 async function videoSend(url, options) {
