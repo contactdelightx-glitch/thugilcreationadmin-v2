@@ -519,3 +519,27 @@ export async function fetchCoursePackages(courseId) {
   return (await res.json()).data;
 }
 export const saveCoursePackages = (courseId, packages) => sendPackage(`/api/courses/${courseId}/packages`, { method: 'PUT', body: JSON.stringify({ packages }) });
+
+// ---- the tenant admin (a client's own page): everything here is limited by the backend to that client's own data ----
+async function tenantGet(path, signal) {
+  const res = await apiFetch(path, { signal });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  return data;
+}
+export const fetchTenantMenu = () => tenantGet('/api/tenant/menu');
+export const fetchTenantDashboard = () => tenantGet('/api/tenant/dashboard');
+export const fetchTenantAccount = () => tenantGet('/api/tenant/account');
+export const fetchTenantPayments = ({ offset, limit, signal }) => tenantGet(`/api/tenant/payments?${new URLSearchParams({ offset, limit })}`, signal);
+export function fetchTenantDesigns({ category, search, offset, limit, signal }) {
+  const qs = new URLSearchParams({ offset, limit, category: category || 'all' });
+  if (search) qs.set('search', search);
+  return tenantGet(`/api/tenant/designs?${qs}`, signal);
+}
+
+// ---- the super admin decides what a client sees ----
+export const fetchDesignerMenu = (id) => send(`/api/designers/${id}/menu`);
+export const saveDesignerMenu = (id, items) =>
+  send(`/api/designers/${id}/menu`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) });
+export const setDesignerPassword = (id, password) =>
+  send(`/api/designers/${id}/password`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });

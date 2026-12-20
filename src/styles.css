@@ -1197,3 +1197,16 @@ button.dash-row:hover { background: var(--gray); }
 .skel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .skel-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--gray); }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* tenant admin */
+.tenant-who { font-size: 14px; }
+.tenant-kpi strong { font-size: 28px; font-weight: 600; color: var(--accent); }
+.tenant-dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px 24px; margin: 0; }
+.tenant-dl div { display: flex; flex-direction: column; gap: 4px; }
+.tenant-dl dt { font-size: 12px; font-weight: 500; color: var(--muted); }
+.tenant-dl dd { margin: 0; font-size: 16px; font-weight: 600; color: var(--black); overflow-wrap: anywhere; }
+@media (max-width: 768px) { .tenant-who { display: none; } }
+.access-list { display: flex; flex-direction: column; gap: 10px; }
+.access-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.access-row input[type="text"] { flex: 1; min-width: 160px; height: 38px; padding: 0 10px; border: 1.5px solid var(--gray-hover); background: var(--white); font-size: 15px; }
+.access-row code { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; padding: 6px 10px; background: var(--gray); }

@@ -30,6 +30,7 @@ import DesignOffers from './pages/DesignOffers';
 import CourseOffers from './pages/CourseOffers';
 import CoursePackages from './pages/CoursePackages';
 import Login from './pages/Login';
+import TenantApp from './tenant/TenantApp';
 import { getAdminToken, setAdminToken, fetchAdminMe } from './api';
 
 // pages that have their own toolbar/search
@@ -84,6 +85,7 @@ export default function App() {
   };
 
   if (checking) return null;
+  if (admin && admin.role === 'tenant') return <TenantApp admin={admin} onLogout={logOut} />; // a client: their own page, with a menu the backend decides
   if (!admin) return <Login onLogin={({ token, admin: a }) => { setAdminToken(token); setAdmin(a); }} />;
 
   return (

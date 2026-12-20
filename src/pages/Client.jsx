@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Search01Icon, UserBlock01Icon, UserCheck01Icon, Delete02Icon, AddSquareIcon } from '@hugeicons/core-free-icons';
+import { Search01Icon, UserBlock01Icon, UserCheck01Icon, Delete02Icon, AddSquareIcon, UserSettings01Icon } from '@hugeicons/core-free-icons';
 import { fetchDesigners, updateDesignerStatus, deleteDesigner } from '../api';
 import AddClientModal from '../components/AddClientModal';
 import ClientDesigns from '../components/ClientDesigns';
+import TenantAccessModal from '../components/TenantAccessModal';
 import { SkeletonRows } from '../components/Skeleton';
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -21,6 +22,7 @@ export default function Client() {
   const [notice, setNotice] = useState('');
   const [adding, setAdding] = useState(false);
   const [viewing, setViewing] = useState(null); // the client whose designs are open
+  const [access, setAccess] = useState(null); // the client whose tenant-page access is open
 
   const load = useCallback((signal) => {
     return fetchDesigners({ signal })
@@ -155,6 +157,9 @@ export default function Client() {
                     <span className="muted owner-note">Owner</span>
                   ) : (
                     <div className="row-actions" onClick={(e) => e.stopPropagation()}>
+                      <button className="act" title="Tenant page access and password" aria-label={`Tenant page access for ${d.email}`} onClick={() => setAccess(d)}>
+                        <HugeiconsIcon icon={UserSettings01Icon} size={18} strokeWidth={1.5} />
+                      </button>
                       {actionsFor(d).map((key) => (
                         <button
                           key={key}
@@ -179,6 +184,7 @@ export default function Client() {
         </table>
       </div>
 
+      {access && <TenantAccessModal designer={access} onClose={() => setAccess(null)} />}
       {adding && <AddClientModal onClose={() => setAdding(false)} onCreated={() => load()} />}
 
       {pending && (
